@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecstatic Dance - Spring Awakening Poster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&family=Playfair+Display:ital,wght@0,900;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-green: #1e3a2f;
+            --accent-gold: #d4af37;
+            --vibrant-spring: #4ade80;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #e5e5e5;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Layer 1: Enhanced Background Forest */
+        .poster-container {
+            width: 500px;
+            height: 700px;
+            position: relative;
+            background-image: 
+                linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(0,0,0,0.3)),
+                url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-radius: 4px;
+        }
+
+        /* Layer 2: Texture & Blur Overlay (Slightly lighter blur for more "punch") */
+        .frosted-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        /* Animated Swirl SVG Integration */
+        .svg-swirl {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            opacity: 0.45;
+            filter: blur(3px);
+        }
+
+        /* Logo Area - INSCAPE MOVEMENT */
+        .logo-container {
+            position: absolute;
+            top: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            z-index: 30;
+            text-align: center;
+        }
+        
+        .logo-img {
+            width: 100%;
+            height: auto;
+            filter:
+                drop-shadow(0 0 6px rgba(69, 57, 81, 0.6))
+                drop-shadow(0 0 14px rgba(95, 81, 151, 0.5))
+                drop-shadow(0 0 28px rgba(95, 81, 151, 0.5));
+        }
+
+        /* Main Title - Bolder & Punchier */
+        .title-container {
+            position: absolute;
+            top: 17%;
+            width: 100%;
+            text-align: center;
+            color: var(--forest-green);
+            z-index: 20;
+        }
+
+        .title-main {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 1rem;
+            margin-bottom: -5px;
+            opacity: 0.9;
+        }
+
+        .title-sub {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 3.5rem;
+            line-height: 0.9;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 10px rgba(255,255,255,0.5);
+        }
+
+        /* Practical Info Circle - More contrast */
+        .info-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 170px;
+            height: 170px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            z-index: 10;
+            border: 4px double #eee;
+        }
+
+        .info-date {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #111;
+            letter-spacing: 1px;
+        }
+
+        .info-time {
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #444;
+            margin: 2px 0;
+        }
+
+        .info-location {
+            font-size: 0.65rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            font-weight: 800;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .info-pau {
+            font-size: 1.3rem;
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: 2px;
+            line-height: 1;
+        }
+
+        /* Bottom Facilitators - Vertical Rectangles */
+        .facilitators-section {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 35%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px;
+            padding: 0 20px 0 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+            z-index: 5;
+        }
+
+        .facilitator-box {
+            width: 160px;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(48, 25, 82, 0.96), rgba(25, 10, 52, 0.98));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .facilitator-box:hover {
+            height: 105%;
+            background: linear-gradient(to bottom, rgba(60, 35, 100, 0.97), rgba(35, 15, 70, 0.99));
+        }
+
+        .facilitator-info {
+            padding: 10px 10px 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .facilitator-img {
+            width: 100%;
+            flex: 1;
+            object-fit: cover;
+            object-position: top center;
+            min-height: 0;
+            display: block;
+        }
+
+        .facilitator-img-headshot {
+            object-fit: cover;
+            object-position: 50% 20%;
+            /* transform: scale(1.35); */
+            transform-origin: 50% 20%;
+            mask-image: radial-gradient(ellipse 88% 88% at 50% 42%, black 42%, rgba(0,0,0,0.75) 60%, transparent 78%);
+            -webkit-mask-image: radial-gradient(ellipse 88% 74% at 50% 50%, black 42%, rgba(0,0,0,0.75) 60%, transparent 70%);
+            /* brightness adjustment - contrast too */
+            filter: brightness(1.15) contrast(0.9);
+        }
+
+        .facilitator-img-jerome {
+            object-fit: cover;
+            object-position: 50% 58%;
+            /* transform: scale(1.5);
+            transform-origin: 50% 0%; */
+        }
+
+        .role-desc {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+            font-weight: 700;
+            display: block;
+            white-space: nowrap;
+        }
+
+        .name-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+            display: block;
+        }
+
+        /* Price Floating Element */
+        .price-badge {
+            position: absolute;
+            top: 60%;
+            right: 15%;
+            transform: translateY(-50%) rotate(10deg);
+            background: var(--accent-gold);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 15;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <!-- Layer 2: Texture -->
+        <div class="frosted-overlay"></div>
+        <!-- Swirl SVG -->
+        <svg class="svg-swirl" viewBox="0 0 500 700" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-50,350 C50,150 450,550 550,350 S150,-150 -50,350" stroke="white" stroke-width="4" fill="none" />
+            <path d="M500,0 C350,200 150,100 0,300" stroke="rgb(244, 233, 229)" stroke-width="4" fill="none" />
+            <!-- Fan swirls from left-middle spreading to bottom-right -->
+            <path d="M0,360 C280,500 260,180 990,230" stroke="white" stroke-width="3" fill="none" />
+            <path d="M0,360 C70,460 290,590 470,700" stroke="rgb(244, 233, 229)" stroke-width="3" fill="none" />
+            <path d="M0,700 C150,500 350,600 500,400" stroke="rgb(244, 233, 229)" stroke-width="4" fill="none" />
+        </svg>
+
+        <!-- Layer 3: Logo -->
+        <div class="logo-container">
+            <img src="assets/INSCAPE.png" alt="Inscape Movement" class="logo-img">
+        </div>
+
+        <!-- Layer 4: Titles -->
+        <div class="title-container">
+            <h1 class="title-sub">Spring<br>Awakening</h1>
+            <h2 class="title-main">Ecstatic Dance</h2>
+        </div>
+
+        <!-- Layer 5: Price -->
+        <div class="price-badge">15€</div>
+
+        <!-- Layer 6: Info Circle -->
+        <div class="info-circle">
+            <div class="info-date">04 AVR 2026</div>
+            <div class="info-time">20:00 — 22:30</div>
+            <div class="info-location">
+                <span class="info-pau">PAU</span>
+                26 RUE MARCA
+            </div>
+        </div>
+
+        <!-- Layer 7: Vertical Facilitators -->
+        <div class="facilitators-section">
+            <div class="facilitator-box">
+                <div class="facilitator-info">
+                    <span class="role-desc">Voyage Musicale</span>
+                    <span class="name-text">DJ Philkami</span>
+                </div>
+                <img src="assets/philkami-headshot colours~8.jpg" alt="DJ Philkami" class="facilitator-img facilitator-img-headshot">
+            </div>
+            <div class="facilitator-box">
+                <div class="facilitator-info">
+                    <span class="role-desc">Gardien de l'espace</span>
+                    <span class="name-text">Jâme</span>
+                </div>
+                <img src="assets/jerome2.jpg" alt="Jâme" class="facilitator-img facilitator-img-jerome">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
