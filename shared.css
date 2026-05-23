@@ -394,3 +394,11 @@ body {
     display: block;
     margin-top: 1px;
 }
+.info-value-link {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    letter-spacing: 0.5px;
+    display: block;
+}
