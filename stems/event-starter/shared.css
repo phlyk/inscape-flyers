@@ -6,11 +6,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800;900&family=Montserrat:wght@300;500;800&family=Playfair+Display:wght@700;900&display=swap');
 
 :root {
-    --accent-gold: #d4af37;
-    --forest-green: #1e3a2f;
-    --deep-purple: rgba(48, 25, 82, 0.96);
-    --deeper-purple: rgba(25, 10, 52, 0.98);
-    --text-dark: #1e1a2e;
+    --accent-gold: #b88a52;
+    --forest-green: #1b4337;
+    --deep-purple: rgba(54, 31, 33, 0.96);
+    --deeper-purple: rgba(25, 17, 19, 0.98);
+    --text-dark: #221c1a;
 }
 
 /* ---- Reset & Body ---- */
@@ -42,12 +42,10 @@ body {
     display: block;
 }
 .facilitator-img-headshot {
-    object-position: 50% 20%;
+    object-position: 50% 22%;
     transform-origin: 50% 0%;
-    /* transform: scale(1.6); */
     mask-image: radial-gradient(ellipse 88% 88% at 50% 42%, black 42%, rgba(0,0,0,0.75) 60%, transparent 78%);
     -webkit-mask-image: radial-gradient(ellipse 88% 74% at 50% 50%, black 42%, rgba(0,0,0,0.75) 60%, transparent 70%);
-    /* filter: brightness(1.15) contrast(0.9); */
 }
 .facilitator-img-headshot-neut {
     object-position: 50% 228%;
@@ -58,8 +56,7 @@ body {
     /* filter: brightness(1.15) contrast(0.9); */
 }
 .facilitator-img-jerome {
-    object-position: 50% 58%;
-    /* transform: scale(1.5); */
+    object-position: 50% 54%;
     transform-origin: 50% 0%;
 }
 
@@ -68,11 +65,11 @@ body {
     width: 500px;
     height: 700px;
     position: relative;
-    background-image:
-        linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(0,0,0,0.3)),
-        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=1000');
-    background-size: cover;
-    background-position: center;
+    background:
+        radial-gradient(circle at 18% 14%, rgba(255,255,255,0.88), rgba(255,255,255,0) 32%),
+        radial-gradient(circle at 84% 16%, rgba(216,176,127,0.5), rgba(216,176,127,0) 28%),
+        radial-gradient(circle at 50% 76%, rgba(27,67,55,0.22), rgba(27,67,55,0) 42%),
+        linear-gradient(155deg, #f8f0e7 0%, #ecd9c8 33%, #d0b199 68%, #7a625a 100%);
     overflow: hidden;
     box-shadow: 0 30px 60px rgba(0,0,0,0.3);
     border-radius: 4px;
@@ -82,7 +79,9 @@ body {
 .frosted-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(255, 255, 255, 0.25);
+    background:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08)),
+        rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
@@ -94,8 +93,8 @@ body {
     top: 0; left: 0;
     width: 100%; height: 100%;
     z-index: 3;
-    opacity: 0.45;
-    filter: blur(3px);
+    opacity: 0.34;
+    filter: blur(2px);
 }
 
 /* ---- Logo ---- */
@@ -112,9 +111,9 @@ body {
     width: 100%;
     height: auto;
     filter:
-        drop-shadow(0 0 6px rgba(69,57,81,0.6))
-        drop-shadow(0 0 14px rgba(95,81,151,0.5))
-        drop-shadow(0 0 28px rgba(95,81,151,0.5));
+    drop-shadow(0 0 6px rgba(48,35,32,0.18))
+    drop-shadow(0 0 16px rgba(123,92,75,0.22))
+    drop-shadow(0 0 28px rgba(255,255,255,0.12));
 }
 
 /* ---- Gold thin divider under logo ---- */
@@ -133,17 +132,17 @@ body {
 /* ---- Text content card (slides 2-4) ---- */
 .content-card {
     position: absolute;
-    top: 20%;
+    top: 19%;
     left: 50%;
     transform: translateX(-50%);
-    width: 420px;
-    background: rgba(255, 252, 248, 0.78);
+    width: 426px;
+    background: rgba(255, 249, 242, 0.8);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    border-radius: 10px;
+    border-radius: 14px;
     padding: 24px 28px;
     z-index: 20;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 18px 36px rgba(54,33,25,0.12), 0 0 0 1px rgba(255,255,255,0.45);
 }
 
 /* Non-italic body copy — Raleway, clean & readable */
@@ -151,8 +150,8 @@ body {
     font-family: 'Raleway', sans-serif;
     font-style: normal;
     font-weight: 400;
-    font-size: 0.82rem;
-    line-height: 1.75;
+    font-size: 0.84rem;
+    line-height: 1.78;
     color: var(--text-dark);
     margin: 0 0 13px 0;
 }
@@ -163,15 +162,17 @@ body {
 /* ---- Facilitator Section (all slides that use it) ---- */
 .facilitators-section {
     position: absolute;
+    left: 0;
     bottom: 0;
     width: 100%;
+    box-sizing: border-box;
     height: 35%;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     gap: 15px;
-    padding: 0 20px;
-    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+    padding: 0 18px;
+    background: linear-gradient(to top, rgba(41,24,24,0.28), transparent);
     z-index: 5;
 }
 
@@ -186,22 +187,22 @@ body {
     justify-content: flex-start;
     padding: 0;
     text-align: center;
-    border-radius: 8px 8px 0 0;
+    border-radius: 12px 12px 0 0;
     border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.32), 0 2px 8px rgba(0,0,0,0.22);
     overflow: hidden;
     transition: height 0.3s ease;
 }
 
 .facilitator-info {
-    padding: 10px 10px 8px;
+    padding: 12px 10px 8px;
     width: 100%;
 }
 .role-desc {
     font-family: 'Raleway', sans-serif;
-    font-size: 0.52rem;
+    font-size: 0.5rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.4px;
     color: var(--accent-gold);
     margin-bottom: 4px;
     font-weight: 700;
@@ -214,7 +215,7 @@ body {
     font-weight: 800;
     line-height: 1.2;
     display: block;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
 }
 
 
@@ -222,7 +223,7 @@ body {
 /* ---- Slide 1 extra elements ---- */
 .title-container {
     position: absolute;
-    top: 17%;
+    top: 16%;
     width: 100%;
     text-align: center;
     color: var(--forest-green);
@@ -232,18 +233,20 @@ body {
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 6px;
-    font-size: 1rem;
-    margin-bottom: 0;
-    opacity: 0.9;
+    letter-spacing: 5px;
+    font-size: 0.76rem;
+    margin-bottom: 0.75rem;
+    color: var(--accent-gold);
+    opacity: 0.95;
 }
 .title-sub {
     font-family: 'Playfair Display', serif;
     font-weight: 900;
-    font-size: 3.5rem;
+    font-size: 3.65rem;
     line-height: 0.9;
     letter-spacing: -1px;
-    text-shadow: 0 4px 10px rgba(255,255,255,0.5);
+    color: #201918;
+    text-shadow: 0 6px 20px rgba(255,255,255,0.32);
 }
 
 .info-circle {
@@ -253,29 +256,29 @@ body {
     transform: translate(-50%, -50%);
     width: 170px;
     height: 170px;
-    background: white;
+    background: rgba(255, 251, 245, 0.92);
     border-radius: 50%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    box-shadow: 0 18px 42px rgba(51,33,21,0.16), 0 0 0 1px rgba(184,138,82,0.14);
     z-index: 10;
-    border: 4px double #eee;
+    border: 4px double rgba(255,255,255,0.72);
 }
 .info-date {
     font-family: 'Raleway', sans-serif;
     font-weight: 800;
-    font-size: 1.1rem;
-    color: #111;
-    letter-spacing: 1px;
+    font-size: 1rem;
+    color: #1b1715;
+    letter-spacing: 1.6px;
 }
 .info-time {
     font-family: 'Raleway', sans-serif;
     font-weight: 500;
     font-size: 0.8rem;
-    color: #444;
-    margin: 2px 0;
+    color: #5d524d;
+    margin: 4px 0 2px;
 }
 .info-location {
     font-family: 'Raleway', sans-serif;
@@ -283,9 +286,9 @@ body {
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--accent-gold);
+    color: #443531;
     font-weight: 800;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid rgba(68,53,49,0.12);
     padding-top: 8px;
     margin-top: 6px;
 }
@@ -295,6 +298,7 @@ body {
     display: block;
     margin-bottom: 2px;
     line-height: 1;
+    color: var(--accent-gold);
 }
 
 .price-badge {
@@ -308,6 +312,7 @@ body {
     font-family: 'Raleway', sans-serif;
     font-size: 0.9rem;
     font-weight: 800;
+    letter-spacing: 0.5px;
     border-radius: 4px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     z-index: 15;
@@ -320,12 +325,12 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 380px;
-    background: rgba(255, 250, 245, 0.93);
+    background: rgba(255, 249, 241, 0.92);
     border-radius: 14px;
     padding: 32px 30px 28px;
     text-align: center;
     z-index: 10;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.6);
+    box-shadow: 0 24px 56px rgba(46,28,22,0.18), 0 0 0 1px rgba(255,255,255,0.55);
 }
 .event-title {
     font-family: 'Playfair Display', serif;

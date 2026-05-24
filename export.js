@@ -1,46 +1,72 @@
 /**
- * export.js — Convert all InScape HTML slides to JPEG images
- * 
+ * export.js — Convert an event folder's HTML slides to JPEG images
+ *
  * Usage:
- *   npm install puppeteer        (first time only)
  *   node export.js
- * 
- * Outputs: slide1.jpg … slide5.jpg in the same folder
+ *   node export.js events/june-26
+ *   node export.js june-26
+ *
+ * Outputs: slide1.jpg … slide5.jpg in the selected event folder
  */
 
+const fs = require('node:fs');
+const path = require('node:path');
 const puppeteer = require('puppeteer');
-const path = require('path');
+const config = require('./flyer.config.json');
 
-const slides = [
-  { file: 'index.html',  out: 'slide1.jpg' },
-  { file: 'slide2.html', out: 'slide2.jpg' },
-  { file: 'slide3.html', out: 'slide3.jpg' },
-  { file: 'slide4.html', out: 'slide4.jpg' },
-  { file: 'slide5.html', out: 'slide5.jpg' },
-];
+function resolveEventDir(input) {
+  const candidates = input
+    ? [
+        path.resolve(__dirname, input),
+        path.resolve(__dirname, 'events', input),
+      ]
+    : [path.resolve(__dirname, config.activeEvent)];
 
-(async () => {
+  const match = candidates.find(
+    (candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isDirectory(),
+  );
+
+  if (!match) {
+    const label = input || config.activeEvent;
+    throw new Error(`Event folder not found: ${label}`);
+  }
+
+  return match;
+}
+
+async function exportSlides() {
+  const eventDir = resolveEventDir(process.argv[2]);
   const browser = await puppeteer.launch();
   const page = await browser.newPage();
 
-  // Match the poster canvas exactly
-  await page.setViewport({ width: 500, height: 700, deviceScaleFactor: 2 }); // 2x = retina quality
+  await page.setViewport({ width: 500, height: 700, deviceScaleFactor: 2 });
 
-  for (const slide of slides) {
-    const url = 'file://' + path.resolve(__dirname, slide.file);
-    console.log(`Rendering ${slide.file} → ${slide.out} …`);
+  for (const slide of config.slides) {
+    const slideFile = path.resolve(eventDir, slide.file);
+    const outputFile = path.resolve(eventDir, slide.out);
+    const url = `file://${slideFile}`;
 
-    await page.goto(url, { waitUntil: 'networkidle0' }); // wait for fonts + images
+    console.log(`Rendering ${path.relative(__dirname, slideFile)} -> ${path.relative(__dirname, outputFile)} ...`);
 
-    // Crop to the poster-container element only (strips the grey body margin)
+    await page.goto(url, { waitUntil: 'networkidle0' });
+
     const container = await page.$('.poster-container');
+    if (!container) {
+      throw new Error(`.poster-container not found in ${slide.file}`);
+    }
+
     await container.screenshot({
-      path: path.resolve(__dirname, slide.out),
+      path: outputFile,
       type: 'jpeg',
       quality: 95,
     });
   }
 
   await browser.close();
-  console.log('Done! All slides exported as JPEG.');
-})();
+  console.log(`Done! Slides exported in ${path.relative(__dirname, eventDir)}.`);
+}
+
+exportSlides().catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

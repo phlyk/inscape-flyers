@@ -1,0 +1,10 @@
+{
+  "activeEvent": "events/june-26",
+  "slides": [
+    { "file": "index.html", "out": "slide1.jpg" },
+    { "file": "slide2.html", "out": "slide2.jpg" },
+    { "file": "slide3.html", "out": "slide3.jpg" },
+    { "file": "slide4.html", "out": "slide4.jpg" },
+    { "file": "slide5.html", "out": "slide5.jpg" }
+  ]
+}

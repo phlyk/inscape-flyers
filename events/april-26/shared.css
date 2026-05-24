@@ -1,0 +1,406 @@
+/* ============================================
+   InScape Movement — Shared Poster Styles
+   All 5 slides reference this file.
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800;900&family=Montserrat:wght@300;500;800&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+    --accent-gold: #d4af37;
+    --forest-green: #1e3a2f;
+    --deep-purple: rgba(48, 25, 82, 0.96);
+    --deeper-purple: rgba(25, 10, 52, 0.98);
+    --text-dark: #1e1a2e;
+}
+
+/* ---- Reset & Body ---- */
+.poster-container h1,
+.poster-container h2,
+.poster-container p {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e5e5e5;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* ---- Facilitator image — standard (DJ Philkami w/ mask) ---- */
+.facilitator-img {
+    width: 100%;
+    flex: 1;
+    object-fit: cover;
+    object-position: 50% 20%;
+    min-height: 0;
+    display: block;
+}
+.facilitator-img-headshot {
+    object-position: 50% 20%;
+    transform-origin: 50% 0%;
+    /* transform: scale(1.6); */
+    mask-image: radial-gradient(ellipse 88% 88% at 50% 42%, black 42%, rgba(0,0,0,0.75) 60%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 74% at 50% 50%, black 42%, rgba(0,0,0,0.75) 60%, transparent 70%);
+    /* filter: brightness(1.15) contrast(0.9); */
+}
+.facilitator-img-headshot-neut {
+    object-position: 50% 228%;
+    transform-origin: 50% 0%;
+    transform: scale(1.6);
+    /* mask-image: radial-gradient(ellipse 88% 88% at 50% 42%, black 42%, rgba(0,0,0,0.75) 60%, transparent 78%); */
+    /* -webkit-mask-image: radial-gradient(ellipse 88% 74% at 50% 50%, black 42%, rgba(0,0,0,0.75) 60%, transparent 70%); */
+    /* filter: brightness(1.15) contrast(0.9); */
+}
+.facilitator-img-jerome {
+    object-position: 50% 58%;
+    /* transform: scale(1.5); */
+    transform-origin: 50% 0%;
+}
+
+/* ---- Poster Canvas ---- */
+.poster-container {
+    width: 500px;
+    height: 700px;
+    position: relative;
+    background-image:
+        linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(0,0,0,0.3)),
+        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=1000');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    border-radius: 4px;
+}
+
+/* ---- Frosted Texture Overlay ---- */
+.frosted-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+}
+
+/* ---- SVG Swirls ---- */
+.svg-swirl {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 3;
+    opacity: 0.45;
+    filter: blur(3px);
+}
+
+/* ---- Logo ---- */
+.logo-container {
+    position: absolute;
+    top: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    z-index: 30;
+    text-align: center;
+}
+.logo-img {
+    width: 100%;
+    height: auto;
+    filter:
+        drop-shadow(0 0 6px rgba(69,57,81,0.6))
+        drop-shadow(0 0 14px rgba(95,81,151,0.5))
+        drop-shadow(0 0 28px rgba(95,81,151,0.5));
+}
+
+/* ---- Gold thin divider under logo ---- */
+.gold-divider {
+    position: absolute;
+    top: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 2px;
+    background: var(--accent-gold);
+    z-index: 20;
+    opacity: 0.85;
+}
+
+/* ---- Text content card (slides 2-4) ---- */
+.content-card {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    background: rgba(255, 252, 248, 0.78);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 10px;
+    padding: 24px 28px;
+    z-index: 20;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* Non-italic body copy — Raleway, clean & readable */
+.content-card p {
+    font-family: 'Raleway', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: var(--text-dark);
+    margin: 0 0 13px 0;
+}
+.content-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---- Facilitator Section (all slides that use it) ---- */
+.facilitators-section {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    height: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    padding: 0 18px;
+    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+    z-index: 5;
+}
+
+.facilitator-box {
+    width: 160px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--deep-purple), var(--deeper-purple));
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+.facilitator-info {
+    padding: 10px 10px 8px;
+    width: 100%;
+}
+.role-desc {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.52rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+    font-weight: 700;
+    display: block;
+    white-space: nowrap;
+}
+.name-text {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+
+
+/* ---- Slide 1 extra elements ---- */
+.title-container {
+    position: absolute;
+    top: 17%;
+    width: 100%;
+    text-align: center;
+    color: var(--forest-green);
+    z-index: 20;
+}
+.title-main {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-size: 1rem;
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+.title-sub {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 0.9;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 10px rgba(255,255,255,0.5);
+}
+
+.info-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 170px;
+    height: 170px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    z-index: 10;
+    border: 4px double #eee;
+}
+.info-date {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #111;
+    letter-spacing: 1px;
+}
+.info-time {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: #444;
+    margin: 2px 0;
+}
+.info-location {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+    font-weight: 800;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 8px;
+    margin-top: 6px;
+}
+.info-pau {
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 2px;
+    line-height: 1;
+}
+
+.price-badge {
+    position: absolute;
+    top: 60%;
+    right: 15%;
+    transform: translateY(-50%) rotate(10deg);
+    background: var(--accent-gold);
+    color: white;
+    padding: 8px 15px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 15;
+}
+
+/* ---- Slide 5 info panel ---- */
+.info-panel {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    background: rgba(255, 250, 245, 0.93);
+    border-radius: 14px;
+    padding: 32px 30px 28px;
+    text-align: center;
+    z-index: 10;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.6);
+}
+.event-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 2rem;
+    line-height: 0.95;
+    letter-spacing: -0.5px;
+    color: var(--text-dark);
+    margin: 0 0 4px;
+}
+.event-subtitle {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+.panel-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent-gold);
+    margin: 0 auto 18px;
+    opacity: 0.8;
+}
+.panel-divider-sm {
+    width: 25px;
+    height: 1px;
+    background: #ddd;
+    margin: 14px auto;
+}
+.info-row {
+    margin-bottom: 14px;
+}
+.info-row:last-child { margin-bottom: 0; }
+.info-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    margin-bottom: 2px;
+    display: block;
+}
+.info-value {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+}
+.info-value-sm {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #333;
+    display: block;
+}
+.info-value-xs {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: #555;
+    display: block;
+    margin-top: 1px;
+}
+.info-value-link {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    letter-spacing: 0.5px;
+    display: block;
+}
